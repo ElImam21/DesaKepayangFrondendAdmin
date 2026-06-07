@@ -1,36 +1,174 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Desa Kepayang Frontend Admin
 
-## Getting Started
+> Dashboard admin berbasis web untuk sistem informasi Desa Kepayang, dibangun menggunakan Next.js 15 dengan App Router, TypeScript, dan Tailwind CSS v4.
 
-First, run the development server:
+---
+
+## Tentang Proyek
+
+DesaKepayangFrondendAdmin adalah antarmuka admin untuk website resmi Desa Kepayang. Aplikasi ini memungkinkan admin desa mengelola seluruh konten website secara mudah — mulai dari berita, data penduduk, hingga sambutan kepala desa — melalui dashboard yang responsif dan modern.
+
+Proyek ini terhubung langsung ke [DesaKepayangBackend](https://github.com/ElImam21/DesaKepayangBackend) melalui REST API, dengan dukungan tampilan gambar dari **Cloudinary** dan backend yang di-deploy di **Railway**.
+
+---
+
+## Fitur & Halaman
+
+| Halaman | Deskripsi |
+|---|---|
+| **Login** | Autentikasi admin dengan JWT |
+| **Dashboard** | Ringkasan dan navigasi utama |
+| **Sambutan Kepala Desa** | Kelola teks sambutan dari kepala desa |
+| **Berita** | CRUD berita dan pengumuman desa |
+| **Visi & Misi** | Kelola visi dan misi desa |
+| **Struktur Desa** | Data struktur organisasi perangkat desa |
+| **RT/RW** | Data wilayah RT dan RW |
+| **Data Penduduk** | Manajemen data kependudukan |
+| **Info Desa** | Informasi umum desa |
+| **Komentar** | Moderasi komentar dari masyarakat |
+
+---
+
+## Tech Stack
+
+| Teknologi | Versi | Fungsi |
+|---|---|---|
+| [Next.js](https://nextjs.org) | 15.4.5 | Framework React dengan App Router |
+| [React](https://react.dev) | 19.1.0 | Library UI |
+| [TypeScript](https://typescriptlang.org) | ^5 | Type safety |
+| [Tailwind CSS](https://tailwindcss.com) | ^4 | Styling utility-first |
+| [Headless UI](https://headlessui.com) | ^2.2.7 | Komponen UI aksesibel |
+| [Heroicons](https://heroicons.com) | ^2.2.0 | Ikon SVG |
+| [Cloudinary](https://cloudinary.com) | — | Penyajian gambar/media |
+| [Turbopack](https://turbo.build/pack) | (bawaan Next.js) | Bundler cepat untuk development |
+
+---
+
+## Struktur Proyek
+
+```
+desa-kepayang-frontend-admin/
+├── public/           # Aset statis (favicon, gambar publik)
+├── src/
+│   └── app/          # App Router Next.js
+│       ├── layout.tsx        # Root layout
+│       ├── page.tsx          # Halaman utama / redirect
+│       ├── login/            # Halaman login admin
+│       ├── dashboard/        # Dashboard utama
+│       ├── berita/           # Manajemen berita
+│       ├── sambutan/         # Sambutan kepala desa
+│       ├── visi-misi/        # Visi dan misi
+│       ├── struktur/         # Struktur organisasi desa
+│       ├── rtrw/             # Data RT/RW
+│       ├── penduduk/         # Data penduduk
+│       ├── info-desa/        # Info umum desa
+│       └── komentar/         # Moderasi komentar
+├── .gitignore
+├── eslint.config.mjs
+├── next.config.ts    # Konfigurasi Next.js (remote images, dll)
+├── postcss.config.mjs
+├── tsconfig.json
+└── package.json
+```
+
+---
+
+## Konfigurasi Image
+
+Aplikasi ini dikonfigurasi untuk menerima gambar dari dua sumber eksternal:
+
+```ts
+// next.config.ts
+remotePatterns: [
+  {
+    protocol: 'https',
+    hostname: 'desakepayangbackend-production.up.railway.app',
+  },
+  {
+    protocol: 'https',
+    hostname: 'res.cloudinary.com',
+  },
+]
+```
+
+---
+
+## Environment Variables
+
+Buat file `.env.local` di root project:
+
+```env
+# URL Backend API
+NEXT_PUBLIC_API_URL=https://desakepayangbackend-production.up.railway.app
+```
+
+> Sesuaikan URL jika backend dijalankan secara lokal (misal: `http://localhost:8080`).
+
+---
+
+## Memulai (Development)
+
+### Prasyarat
+
+- Node.js >= 18
+- npm / yarn / pnpm
+- Backend API berjalan (lokal atau Railway)
+
+### Instalasi
+
+```bash
+# Clone repository
+git clone https://github.com/ElImam21/DesaKepayangFrondendAdmin.git
+cd DesaKepayangFrondendAdmin
+
+# Install dependencies
+npm install
+
+# Buat file environment
+cp .env.example .env.local
+```
+
+### Menjalankan Server Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Server akan berjalan di [http://localhost:3000](http://localhost:3000) dengan Turbopack aktif secara otomatis.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+> Mode production mengaktifkan `removeConsole` — semua `console.log` akan dihapus otomatis dari output build.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Koneksi ke Backend
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Proyek ini adalah frontend dari ekosistem Desa Kepayang. Pastikan backend API sudah berjalan sebelum menjalankan dashboard ini.
 
-## Deploy on Vercel
+| Komponen | Repository |
+|---|---|
+| **Backend API** | [DesaKepayangBackend](https://github.com/ElImam21/DesaKepayangBackend) |
+| **Frontend Admin** | Repo ini |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Sebagai aplikasi Next.js, proyek ini dapat di-deploy ke berbagai platform:
+
+- **Vercel** — platform resmi Next.js, paling mudah dan gratis untuk proyek kecil
+- **Railway** — support Node.js, cocok dipakai bersama backend
+- **Netlify** — alternatif Vercel dengan fitur serupa
+- **Docker** — containerize untuk deploy ke VPS atau cloud manapun
+
+---
+
+## Lisensi
+
+Private — Hak cipta © 2026 Hakimi Junior. Semua hak dilindungi.
